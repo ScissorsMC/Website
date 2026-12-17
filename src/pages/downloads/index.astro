@@ -54,7 +54,7 @@ const retired = fillVersions.filter((v) => v.status !== 'SUPPORTED');
                                 )}
                             </div>
                             <div class="flex items-center gap-3">
-                                <StatusBadge status={v.status} />
+                                <StatusBadge status={v.status} end={v.supportEnd} />
                                 <svg
                                     class="h-5 w-5 text-fog transition-colors group-hover:text-paper"
                                     viewBox="0 0 24 24"
@@ -93,7 +93,7 @@ const retired = fillVersions.filter((v) => v.status !== 'SUPPORTED');
                     <li class="flex items-center justify-between gap-4 p-4">
                         <div class="flex items-center gap-4">
                             <span class="font-display w-16 font-bold">{v.id}</span>
-                            <StatusBadge status={v.status} />
+                            <StatusBadge status={v.status} end={v.supportEnd} />
                         </div>
                         <a
                             href={`/downloads/${v.id}`}

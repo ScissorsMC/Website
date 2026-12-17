@@ -1,11 +1,13 @@
 ---
-import type { SupportStatus } from '../lib/builds';
+import { formatSupportEnd, type SupportStatus } from '../lib/builds';
 
 interface Props {
     status: SupportStatus;
+    // The day support ends or ended, from Fill. Shown beside the badge when set.
+    end?: string;
 }
 
-const { status } = Astro.props;
+const { status, end } = Astro.props;
 
 const styles: Record<SupportStatus, string> = {
     SUPPORTED: 'border-ok/40 text-ok',
@@ -23,3 +25,4 @@ const labels: Record<SupportStatus, string> = {
 <span class:list={['rounded-full border px-2.5 py-0.5 font-mono text-xs', styles[status]]}>
     {labels[status]}
 </span>
+{end && <span class="font-mono text-xs text-fog">{formatSupportEnd(end)}</span>}

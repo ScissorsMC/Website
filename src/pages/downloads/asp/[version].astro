@@ -64,7 +64,7 @@ const GITHUB_COMMIT = 'https://github.com/ScissorsMC/Scissors-ASP/commit';
         </a>
         <div class="mt-4 flex flex-wrap items-center gap-4">
             <h1 class="font-display text-4xl font-bold tracking-tight">Scissors ASP {versionId}</h1>
-            <StatusBadge status={status} />
+            <StatusBadge status={status} end={version?.supportEnd} />
         </div>
         {
             version?.javaMinimum && (

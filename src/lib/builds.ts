@@ -39,6 +39,8 @@ export type SupportStatus = 'SUPPORTED' | 'DEPRECATED' | 'UNSUPPORTED';
 export interface FillVersion {
     id: string;
     status: SupportStatus;
+    // The day support ends or ended, as YYYY-MM-DD, when Fill has one.
+    supportEnd?: string;
     javaMinimum?: number;
 }
 
@@ -73,6 +75,7 @@ export async function getFillVersions(fillProject: FillProject = 'scissors'): Pr
             return {
                 id,
                 status: (data?.version?.support?.status ?? 'SUPPORTED') as SupportStatus,
+                supportEnd: data?.version?.support?.end ?? undefined,
                 javaMinimum: data?.version?.java?.version?.minimum,
             };
         }),
@@ -85,6 +88,7 @@ export async function getFillVersion(id: string, project: FillProject = 'scissor
     return {
         id,
         status: data.version?.support?.status ?? 'SUPPORTED',
+        supportEnd: data.version?.support?.end ?? undefined,
         javaMinimum: data.version?.java?.version?.minimum,
     };
 }
@@ -187,4 +191,16 @@ export function formatDate(iso: string): string {
         month: 'short',
         day: 'numeric',
     });
+}
+
+// Fill's support end is a day without a time, so it is formatted and compared in UTC to show the same day everywhere.
+export function formatSupportEnd(end: string): string {
+    const day = new Date(`${end}T00:00:00Z`).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        timeZone: 'UTC',
+    });
+    const today = new Date().toISOString().slice(0, 10);
+    return end < today ? `Support ended ${day}` : `Support ends ${day}`;
 }
